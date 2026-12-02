@@ -32,6 +32,8 @@
       --text-muted: #5a6b62;
       --border-gold: rgba(197, 155, 39, 0.35);
       --card-bg: #ffffff;
+      /* Teks emas gelap: kontras >= 4.5:1 di atas krem/putih (WCAG AA) */
+      --accent-text: #7a5c0e;
     }
 
     body[data-theme="sogan"] {
@@ -45,6 +47,7 @@
       --text-main: #2b1d16;
       --text-muted: #6e584d;
       --border-gold: rgba(200, 138, 54, 0.35);
+      --accent-text: #84561a;
     }
 
     body[data-theme="pajajaran"] {
@@ -177,6 +180,46 @@
 
     #cover.opened {
       display: none;
+    }
+
+    /* FOTO KELUARGA SAMAR SEBAGAI LATAR SAMPUL (DI ATAS GRADIEN TEMA) */
+    #cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--cover-photo, none);
+      background-size: cover;
+      background-position: center 25%;
+      opacity: 0.24;
+      filter: saturate(0.7);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 35%, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #cover > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    #cover > .cover-corner {
+      position: absolute;
+    }
+
+    .cover-welcome {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #f3d786;
+      margin-bottom: 8px;
     }
 
     /* ORNAMEN SUDUT SUNDA DI SAMPUL */
@@ -322,7 +365,7 @@
       font-size: 11px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #9b7614;
+      color: var(--accent-text);
       font-weight: 700;
       text-align: center;
       margin-bottom: 6px;
@@ -366,8 +409,9 @@
     }
 
     .quran-ornament {
+      font-family: 'Amiri', serif;
       color: #e7c258;
-      font-size: 13px;
+      font-size: 22px;
       letter-spacing: 0.25em;
       margin-bottom: 10px;
       display: block;
@@ -411,6 +455,47 @@
       color: rgba(250, 246, 240, 0.85);
       border-top: 1px dashed rgba(231, 194, 88, 0.3);
       padding-top: 10px;
+    }
+
+    .hadith-note {
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(250, 246, 240, 0.88);
+      margin: 4px 0 14px;
+    }
+
+    .hadith-src {
+      color: #e7c258;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .quran-sep {
+      display: block;
+      color: #e7c258;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      opacity: 0.8;
+      margin: 2px 0 12px;
+    }
+
+    .doa-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e6d8b0;
+      margin-bottom: 8px;
+    }
+
+    .aamiin {
+      display: block;
+      margin-top: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #f3d786;
     }
 
     /* SKELETON SHIMMER UNTUK FOTO */
@@ -486,7 +571,7 @@
     .profile-role {
       font-size: 11px;
       font-weight: 600;
-      color: #9b7614;
+      color: var(--accent-text);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -613,7 +698,7 @@
     .route-step-arrow {
       font-size: 11px;
       font-weight: 700;
-      color: #9b7614;
+      color: var(--accent-text);
     }
 
     .address-note-text {
@@ -927,9 +1012,9 @@
     .bottom-nav a {
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 999px;
       transition: all 0.2s ease;
     }
@@ -1197,6 +1282,126 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* PETA MINI LOKASI */
+    .map-embed {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 0 14px;
+      background: var(--accent-soft);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* PILIHAN KALENDER (SATU TOMBOL, DUA OPSI) */
+    .calendar-options {
+      display: none;
+      width: 100%;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .calendar-options.open {
+      display: flex;
+    }
+
+    /* DOMPET DIGITAL TERKUNCI (TANPA LINK PRIBADI) */
+    .gift-locked {
+      display: none;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      text-align: center;
+      background: var(--accent-soft);
+      border: 1px dashed var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .gift-locked.show {
+      display: block;
+    }
+
+    /* SUDAH PERNAH MENGIRIM UCAPAN */
+    .rsvp-sent-box {
+      display: none;
+      text-align: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-sent-box.show {
+      display: block;
+    }
+
+    .rsvp-sent-box p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .status-note.error {
+      background: #fbeaea;
+      color: #8a1f1f;
+    }
+
+    /* PENUTUP */
+    .closing-card {
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #faf6f0;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .closing-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(250, 246, 240, 0.9);
+      margin-bottom: 12px;
+    }
+
+    .closing-sunda {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: #f3d786;
+      margin-bottom: 10px;
+    }
+
+    .closing-family {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    /* HORMATI PENGATURAN "KURANGI ANIMASI" DI PERANGKAT */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body data-theme="royal">
@@ -1261,6 +1466,7 @@
       </div>
 
       <div style="width:100%;">
+        <p class="cover-welcome">Wilujeng Sumping</p>
         <div class="guest-box">
           <small>Kepada Yth. Bapak / Ibu / Saudara/i</small>
           <strong id="guest-name-display">Tamu Undangan</strong>
@@ -1278,16 +1484,39 @@
         <div class="section-tag">Doa &amp; Harapan • Walimatul Khitan</div>
         <h2 class="section-title">Untaian Doa</h2>
         <div class="quran-card reveal-item">
-          <span class="quran-ornament">✦ ﷽ ✦</span>
+          <span class="quran-ornament" lang="ar">﷽</span>
           <p class="quran-arabic" lang="ar">
             ثُمَّ أَوْحَيْنَآ إِلَيْكَ أَنِ ٱتَّبِعْ مِلَّةَ إِبْرَٰهِيمَ حَنِيفًا ۖ وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ
           </p>
+          <!-- Terjemahan: Al-Qur'an dan Terjemahannya, Kementerian Agama RI -->
           <p class="quran-translation">
-            “Kemudian Kami wahyukan kepadamu (Muhammad): ‘Ikutilah agama Ibrahim seorang yang hanif (lurus),’ dan bukanlah dia termasuk orang-orang yang mempersekutukan Tuhan.”
+            “Kemudian Kami wahyukan kepadamu (Muhammad), ‘Ikutilah agama Ibrahim yang lurus, dan dia bukanlah termasuk orang yang musyrik.’”
           </p>
           <span class="quran-ref">QS. An-Nahl [16] : 123</span>
+
+          <!-- Dalil keterkaitan khitan dengan millah Nabi Ibrahim -->
+          <p class="hadith-note">
+            Khitan termasuk ajaran (millah) Nabi Ibrahim ‘alaihissalam, yang berkhitan pada usia 80 tahun
+            <span class="hadith-src">(HR. Bukhari no. 3356 &amp; Muslim no. 2370)</span>.
+            Rasulullah <em>shallallahu ‘alaihi wa sallam</em> pun menyebut khitan sebagai salah satu sunnah fitrah
+            <span class="hadith-src">(HR. Bukhari no. 5889 &amp; Muslim no. 257)</span>.
+          </p>
+
+          <span class="quran-sep" aria-hidden="true">✦ ✦ ✦</span>
+
+          <!-- Doa Nabi Ibrahim untuk keturunannya -->
+          <small class="doa-label">Doa Nabi Ibrahim ‘alaihissalam untuk keturunannya</small>
+          <p class="quran-arabic" lang="ar">
+            رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ
+          </p>
+          <p class="quran-translation">
+            “Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap melaksanakan salat, ya Tuhan kami, perkenankanlah doaku.”
+          </p>
+          <span class="quran-ref">QS. Ibrahim [14] : 40</span>
+
           <p class="quran-note">
-            Semoga kedua putra kami tumbuh menjadi anak yang saleh, berbakti kepada kedua orang tua, cerdas, serta berguna bagi agama, nusa, dan bangsa.
+            Semoga Allah Subhanahu wa Ta’ala menjadikan kedua putra kami anak yang saleh, senantiasa menegakkan salat, berbakti kepada kedua orang tua, serta bermanfaat bagi agama, nusa, dan bangsa.
+            <span class="aamiin">Aamiin yaa Rabbal ‘aalamiin.</span>
           </p>
         </div>
       </section>
@@ -1308,7 +1537,7 @@
         <div class="section-tag">Bismillahirrahmanirrahim</div>
         <h2 class="section-title">Putra-Putra Kami</h2>
         <p class="lead-text" id="opening-text">
-          Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan Walimatul Khitan putra-putra kami:
+          Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah Subhanahu wa Ta’ala, kami bermaksud menyelenggarakan Walimatul Khitan putra-putra kami:
         </p>
 
         <div class="profile-grid reveal-item">
@@ -1402,6 +1631,11 @@
             </p>
           </div>
 
+          <!-- PETA MINI (DIMUAT SAAT DIGULIR KE SINI) -->
+          <div class="map-embed" id="map-embed-wrap">
+            <iframe id="map-embed" title="Peta Lokasi Acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
           <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
             <a id="maps-link" href="https://maps.app.goo.gl/Cf7Pqj61greFxXCi9" target="_blank" rel="noopener noreferrer" class="pill-btn primary">
               📍 Buka Google Maps
@@ -1409,12 +1643,17 @@
             <button type="button" class="pill-btn" id="btn-copy-address">
               📋 Salin Alamat
             </button>
-            <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn">
-              🗓 Google Calendar
-            </a>
-            <button type="button" class="pill-btn" id="btn-download-ics">
-              📅 File Kalender (.ics)
+            <button type="button" class="pill-btn" id="btn-calendar-toggle" aria-expanded="false" aria-controls="calendar-options">
+              🗓 Simpan ke Kalender
             </button>
+            <div class="calendar-options" id="calendar-options">
+              <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn sm">
+                Google Calendar
+              </a>
+              <button type="button" class="pill-btn sm" id="btn-download-ics">
+                iPhone / Lainnya (.ics)
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1477,7 +1716,11 @@
           Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Apabila berkenan mengirimkan tanda kasih secara digital, silakan ketuk tombol di bawah ini:
         </p>
 
-        <div class="gift-toggle-wrap reveal-item">
+        <div class="gift-locked reveal-item" id="gift-locked">
+          🔒 Detail dompet digital hanya ditampilkan pada tautan undangan pribadi yang kami kirimkan kepada Anda.
+        </div>
+
+        <div class="gift-toggle-wrap reveal-item" id="gift-toggle-wrap">
           <button type="button" class="gift-toggle-btn" id="btn-toggle-gift" aria-expanded="false" aria-controls="gift-accordion">
             <span>🎁 Tampilkan Detail Dompet Digital</span>
             <span class="chevron-icon" aria-hidden="true">▼</span>
@@ -1496,7 +1739,7 @@
               <small style="display:block; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75;">
                 Nomor Rekening
               </small>
-              <div class="bank-acc" id="bank-number">067401004442506</div>
+              <div class="bank-acc" id="bank-number"></div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
                 <span style="font-size:13px; font-weight:600;" id="bank-holder">
                   a.n. Siska Noeryulia
@@ -1510,7 +1753,7 @@
 
             <!-- KARTU OPSIONAL E-WALLET / QRIS (TAMPIL OTOMATIS JIKA DIISI DI PANEL ADMIN) -->
             <div class="ewallet-card" id="ewallet-card-wrap">
-              <small style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#9b7614; font-weight:700;" id="ewallet-name">
+              <small style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-text); font-weight:700;" id="ewallet-name">
                 E-Wallet
               </small>
               <div style="font-size:19px; font-weight:700; color:var(--primary); margin:4px 0 2px;" id="ewallet-number"></div>
@@ -1543,6 +1786,12 @@
         </p>
 
         <div class="card reveal-item">
+          <!-- TAMPIL JIKA TAMU SUDAH PERNAH MENGIRIM UCAPAN DARI PERANGKAT INI -->
+          <div class="rsvp-sent-box" id="rsvp-sent-box">
+            <p id="rsvp-sent-text">Hatur nuhun, ucapan Anda sudah kami terima.</p>
+            <button type="button" class="pill-btn sm" id="btn-rsvp-again">Kirim ucapan lain</button>
+          </div>
+
           <form id="rsvp-form">
             <div class="form-group">
               <label for="rsvp-name">Nama Lengkap</label>
@@ -1594,6 +1843,34 @@
           </div>
         </div>
       </section>
+
+      <!-- PEMBATAS MOTIF KAWUNG SUNDA -->
+      <div class="sunda-divider" aria-hidden="true">
+        <svg width="240" height="18" viewBox="0 0 240 18" fill="none">
+          <line x1="0" y1="9" x2="94" y2="9" stroke="#C59B27" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+          <path d="M120 2L126 9L120 16L114 9Z" stroke="#C59B27" stroke-width="1.3" fill="rgba(197,155,39,0.15)"/>
+          <circle cx="104" cy="9" r="2.2" fill="#C59B27"/>
+          <circle cx="136" cy="9" r="2.2" fill="#C59B27"/>
+          <line x1="146" y1="9" x2="240" y2="9" stroke="#C59B27" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+
+      <!-- PENUTUP -->
+      <section id="penutup">
+        <div class="closing-card reveal-item">
+          <span class="quran-ornament">✦ ✦ ✦</span>
+          <p>
+            Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi putra-putra kami.
+          </p>
+          <p class="closing-sunda">Hatur nuhun kana sagala perhatosanana.</p>
+          <p>Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+          <small style="display:block; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#e6d8b0; margin-bottom:6px;">
+            Kami yang berbahagia
+          </small>
+          <div class="closing-family" id="closing-parents">Bapak Riza Arvan Rabbani &amp; Ibu Siska Noeryulia</div>
+          <small style="display:block; font-size:12px; color:#e6d8b0; margin-top:6px;">beserta Keluarga Besar</small>
+        </div>
+      </section>
     </main>
 
     <!-- BOTTOM NAV (DENGAN SCROLL-SPY AKTIF) -->
@@ -1602,6 +1879,7 @@
       <a href="#profil" data-nav-target="profil">Profil</a>
       <a href="#acara" data-nav-target="acara">Acara</a>
       <a href="#galeri" data-nav-target="galeri">Galeri</a>
+      <a href="#amplop" data-nav-target="amplop">Amplop</a>
       <a href="#rsvp" data-nav-target="rsvp">RSVP</a>
     </nav>
 
@@ -1612,7 +1890,7 @@
     </div>
 
     <!-- AUDIO BUTTON DENGAN EQUALIZER MINI -->
-    <button type="button" class="audio-fab" id="audio-btn" title="Musik Sholawat">
+    <button type="button" class="audio-fab" id="audio-btn" title="Musik Sholawat" aria-label="Putar Musik Sholawat" aria-pressed="false">
       <span class="note-icon">♪</span>
       <span class="eq-bars" aria-hidden="true">
         <span class="eq-bar"></span>
@@ -1834,10 +2112,13 @@
       eventDateDisplay: "Minggu, 20 Desember 2026",
       eventTimeDisplay: "Pukul 09.00 WIB – Selesai",
       eventDateISO: "2026-12-20T09:00:00+07:00",
+      eventDurationHours: 5,
       venue: "Kediaman Keluarga",
       address: "Jl. Gg. Mm Adi, Dago Pojok, Bandung",
       addressNote: "Masuk gang belok kanan terus belok kiri sampai ada lapang, sebelah rumah kayu.",
       mapsUrl: "https://maps.app.goo.gl/Cf7Pqj61greFxXCi9",
+      mapsEmbedQuery: "-6.8715707,107.6153397",
+      coverPhotoId: "1gRLn7fyUA7b7QcgVUW4MAgUvag8Nt9Ro",
       bankName: "Bank BRI",
       bankNumber: "067401004442506",
       bankHolder: "a.n. Siska Noeryulia",
@@ -1847,14 +2128,20 @@
     };
     /* CONFIG_END */
 
-    var ADMIN_SECRET_KEY = "ariska123";
+    /* Kode admin TIDAK disimpan apa adanya: hanya hash SHA-256-nya.
+       Untuk mengganti kode: hitung SHA-256 kode baru, lalu tempel di sini. */
+    var ADMIN_KEY_HASH = "c3169dad81a0d33f119e8715623fb5cd97778e3b10fcfd42e1c824ab9af8176f";
+    var adminKeyInput = "";
+    var hasPersonalLink = false;
     var MAX_DISPLAY_WISHES = 10;
+    var RSVP_SENT_KEY = "khitan_rsvp_sent_v1";
     var cleanHtmlSnapshot = "";
     var isAdminMode = false;
     var isAudioPlaying = false;
     var activeAudioMode = "none";
     var audioSourceIndex = 0;
     var audioSourcesList = [];
+    var audioAttemptId = 0;
     var currentDriveAudioId = "";
     var currentLightboxIndex = 0;
     var wishesState = [];
@@ -1904,38 +2191,61 @@
       return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear();
     }
 
+    function sha256Hex(text) {
+      if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === "undefined") {
+        return Promise.resolve("");
+      }
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      }).catch(function () { return ""; });
+    }
+
+    function isValidAdminKey(code) {
+      if (!code) return Promise.resolve(false);
+      return sha256Hex(code).then(function (hex) { return hex === ADMIN_KEY_HASH; });
+    }
+
+    /* Mengembalikan Promise: mode admin baru diketahui setelah hash selesai dihitung */
     function initAdminSeparation() {
       var params = new URLSearchParams(window.location.search);
-      isAdminMode = params.get("admin") === ADMIN_SECRET_KEY;
-      var topBar = document.getElementById("admin-topbar");
-      var adminModal = document.getElementById("admin-modal");
+      var candidate = params.get("admin") || "";
 
-      if (isAdminMode) {
-        if (topBar) topBar.style.display = "flex";
-      } else {
-        if (topBar) topBar.remove();
-        if (adminModal) adminModal.remove();
-      }
+      return isValidAdminKey(candidate).then(function (ok) {
+        isAdminMode = ok;
+        adminKeyInput = ok ? candidate : "";
+        var topBar = document.getElementById("admin-topbar");
+        var adminModal = document.getElementById("admin-modal");
 
-      var siger = document.getElementById("siger-trigger");
-      if (siger && !isAdminMode) {
-        var tapCount = 0;
-        var tapTimer = null;
-        siger.addEventListener("click", function () {
-          tapCount++;
-          clearTimeout(tapTimer);
-          tapTimer = setTimeout(function () { tapCount = 0; }, 1600);
-          if (tapCount >= 5) {
-            tapCount = 0;
-            var code = window.prompt("Masukkan kode akses admin:");
-            if (code === ADMIN_SECRET_KEY) {
-              var url = new URL(window.location.href);
-              url.searchParams.set("admin", ADMIN_SECRET_KEY);
-              window.location.href = url.toString();
+        if (isAdminMode) {
+          if (topBar) topBar.style.display = "flex";
+        } else {
+          if (topBar) topBar.remove();
+          if (adminModal) adminModal.remove();
+        }
+
+        var siger = document.getElementById("siger-trigger");
+        if (siger && !isAdminMode) {
+          var tapCount = 0;
+          var tapTimer = null;
+          siger.addEventListener("click", function () {
+            tapCount++;
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(function () { tapCount = 0; }, 1600);
+            if (tapCount >= 5) {
+              tapCount = 0;
+              var code = window.prompt("Masukkan kode akses admin:");
+              isValidAdminKey(code).then(function (valid) {
+                if (!valid) return;
+                var url = new URL(window.location.href);
+                url.searchParams.set("admin", code);
+                window.location.href = url.toString();
+              });
             }
-          }
-        });
-      }
+          });
+        }
+      });
     }
 
     function initGuestName() {
@@ -1945,6 +2255,7 @@
       var rsvpNameEl = document.getElementById("rsvp-name");
       if (guest && guest.trim() !== "") {
         var cleanGuest = guest.trim();
+        hasPersonalLink = true;
         if (displayEl) displayEl.textContent = cleanGuest;
         if (rsvpNameEl) rsvpNameEl.value = cleanGuest;
       }
@@ -1954,9 +2265,11 @@
       var imgs = document.querySelectorAll("img[data-drive-id]");
       imgs.forEach(function (img) {
         var fileId = img.getAttribute("data-drive-id");
+        /* Foto profil kecil (±200px) cukup w600; galeri lebar penuh cukup w900 */
+        var w = img.closest(".arch-frame") ? 600 : 900;
         var urls = [
-          "https://lh3.googleusercontent.com/d/" + fileId + "=w1000",
-          "https://drive.google.com/thumbnail?id=" + fileId + "&sz=w1000",
+          "https://lh3.googleusercontent.com/d/" + fileId + "=w" + w,
+          "https://drive.google.com/thumbnail?id=" + fileId + "&sz=w" + w,
           "https://drive.google.com/uc?export=view&id=" + fileId
         ];
         var attempt = 0;
@@ -2017,7 +2330,7 @@
       if (!gcalEl) return;
       var startObj = new Date(EVENT_CONFIG.eventDateISO);
       if (isNaN(startObj.getTime())) startObj = new Date("2026-12-20T09:00:00+07:00");
-      var endObj = new Date(startObj.getTime() + 5 * 60 * 60 * 1000);
+      var endObj = new Date(startObj.getTime() + getEventDurationMs());
       var fmt = function (d) {
         return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
       };
@@ -2030,6 +2343,46 @@
         "&dates=" + fmt(startObj) + "/" + fmt(endObj) +
         "&details=" + encodeURIComponent(details) +
         "&location=" + encodeURIComponent(EVENT_CONFIG.address);
+    }
+
+    function getEventDurationMs() {
+      var h = parseFloat(EVENT_CONFIG.eventDurationHours);
+      return (isNaN(h) || h <= 0 ? 5 : h) * 60 * 60 * 1000;
+    }
+
+    /* Rekening hanya tampil di link pribadi (?to=...) atau mode admin.
+       Catatan: data tetap ada di EVENT_CONFIG pada kode sumber (halaman statis). */
+    function renderGiftAccess() {
+      var allowed = hasPersonalLink || isAdminMode;
+      var locked = document.getElementById("gift-locked");
+      var toggleWrap = document.getElementById("gift-toggle-wrap");
+      var acc = document.getElementById("gift-accordion");
+      if (locked) locked.classList.toggle("show", !allowed);
+      if (toggleWrap) toggleWrap.style.display = allowed ? "" : "none";
+      if (acc) acc.style.display = allowed ? "" : "none";
+      var numEl = document.getElementById("bank-number");
+      if (numEl) numEl.textContent = allowed ? EVENT_CONFIG.bankNumber : "";
+    }
+
+    function applyMapEmbed() {
+      var wrap = document.getElementById("map-embed-wrap");
+      var iframe = document.getElementById("map-embed");
+      if (!wrap || !iframe) return;
+      var q = (EVENT_CONFIG.mapsEmbedQuery || "").trim();
+      if (!q) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "";
+      var src = "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=17&output=embed";
+      if (iframe.getAttribute("src") !== src) iframe.setAttribute("src", src);
+    }
+
+    function applyCoverPhoto() {
+      var cover = document.getElementById("cover");
+      if (!cover) return;
+      var id = (EVENT_CONFIG.coverPhotoId || "").trim();
+      cover.style.setProperty("--cover-photo", id ? 'url("https://lh3.googleusercontent.com/d/' + id + '=w900")' : "none");
     }
 
     function applyEventConfigToDOM() {
@@ -2050,6 +2403,7 @@
       setText("name-raihan", EVENT_CONFIG.child2);
       setText("role-raihan", EVENT_CONFIG.role2 || "Putra Ketiga Kami");
       setText("parents-display", EVENT_CONFIG.parents);
+      setText("closing-parents", EVENT_CONFIG.parents);
       setText("cover-date", EVENT_CONFIG.eventDateDisplay);
       setText("event-day-date", EVENT_CONFIG.eventDateDisplay);
       setText("event-time", EVENT_CONFIG.eventTimeDisplay);
@@ -2057,8 +2411,10 @@
       setText("event-address", EVENT_CONFIG.address);
       setText("event-address-note", EVENT_CONFIG.addressNote || "");
       setText("bank-name", EVENT_CONFIG.bankName);
-      setText("bank-number", EVENT_CONFIG.bankNumber);
       setText("bank-holder", EVENT_CONFIG.bankHolder);
+      renderGiftAccess();
+      applyMapEmbed();
+      applyCoverPhoto();
 
       var noteWrap = document.getElementById("address-note-wrap");
       if (noteWrap) {
@@ -2085,6 +2441,15 @@
       updateGoogleCalendarLink();
     }
 
+    function setHariHBanner(strongText, spanText) {
+      var banner = document.getElementById("hari-h-banner");
+      if (!banner) return;
+      var s = banner.querySelector("strong");
+      var sp = banner.querySelector("span");
+      if (s && s.textContent !== strongText) s.textContent = strongText;
+      if (sp && sp.textContent !== spanText) sp.textContent = spanText;
+    }
+
     function startCountdown() {
       function tick() {
         var target = new Date(EVENT_CONFIG.eventDateISO).getTime();
@@ -2097,6 +2462,19 @@
         if (diff === 0) {
           if (cdGrid) cdGrid.style.display = "none";
           if (hariHBanner) hariHBanner.classList.add("show");
+          var isOver = now >= target + getEventDurationMs();
+          if (isOver) {
+            setHariHBanner(
+              "✨ Hatur Nuhun ✨",
+              "Acara telah berlangsung. Terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i untuk " +
+                EVENT_CONFIG.child1.split(" ")[0] + " & " + EVENT_CONFIG.child2.split(" ")[0] + "."
+            );
+          } else {
+            setHariHBanner(
+              "✨ Alhamdulillah, Hari Bahagia Telah Tiba ✨",
+              "Acara sedang berlangsung. Terima kasih atas kehadiran & doa restu Bapak/Ibu/Saudara/i di lokasi acara."
+            );
+          }
           return;
         } else {
           if (cdGrid) cdGrid.style.display = "grid";
@@ -2148,7 +2526,8 @@
       var driveId = extractDriveId(s);
       if (driveId) {
         currentDriveAudioId = driveId;
-        candidates.push("./sholawat.mp3");
+        /* Jika ingin pakai file lokal, isi audioSource dengan "./sholawat.mp3"
+           dan upload file tersebut bersama index.html. */
         candidates.push("https://docs.google.com/uc?export=download&id=" + driveId);
         candidates.push("https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t");
         candidates.push("https://drive.google.com/uc?export=open&id=" + driveId);
@@ -2167,9 +2546,11 @@
       if (playing) {
         btn.classList.add("playing");
         btn.setAttribute("aria-label", "Jeda Musik Sholawat");
+        btn.setAttribute("aria-pressed", "true");
       } else {
         btn.classList.remove("playing");
         btn.setAttribute("aria-label", "Putar Musik Sholawat");
+        btn.setAttribute("aria-pressed", "false");
       }
     }
 
@@ -2211,16 +2592,29 @@
 
       var candidateUrl = audioSourcesList[audioSourceIndex];
       audioSourceIndex++;
+      var attemptId = ++audioAttemptId;
       audio.src = candidateUrl;
       audio.load();
 
+      /* Satu-satunya jalur pindah ke sumber berikutnya adalah penolakan play() ini,
+         sehingga tidak ada sumber yang terlewat karena dipicu dua kali. */
       var playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.then(function () {
+          if (attemptId !== audioAttemptId) return;
           activeAudioMode = "native";
           isAudioPlaying = true;
           updateAudioButtonUI(true);
-        }).catch(function () {
+        }).catch(function (err) {
+          if (attemptId !== audioAttemptId) return;
+          if (err && err.name === "NotAllowedError") {
+            /* Diblokir kebijakan autoplay browser, bukan sumber rusak: tunggu ketukan tamu */
+            audioSourceIndex = Math.max(0, audioSourceIndex - 1);
+            isAudioPlaying = false;
+            updateAudioButtonUI(false);
+            showToast("Ketuk tombol ♪ untuk memutar sholawat");
+            return;
+          }
           tryNextAudioEndpoint();
         });
       }
@@ -2332,7 +2726,7 @@
     function downloadICS() {
       var startObj = new Date(EVENT_CONFIG.eventDateISO);
       if (isNaN(startObj.getTime())) startObj = new Date("2026-12-20T09:00:00+07:00");
-      var endObj = new Date(startObj.getTime() + 5 * 60 * 60 * 1000);
+      var endObj = new Date(startObj.getTime() + getEventDurationMs());
       var fmt = function (d) {
         return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
       };
@@ -2477,41 +2871,102 @@
     }
 
     function loadWishesViaJSONP(baseUrl) {
-      var cbName = "khitanJsonpCb_" + Date.now();
-      var script = document.createElement("script");
-      window[cbName] = function (data) {
-        applySheetResponse(data);
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      };
-      script.onerror = function () {
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      };
-      var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
-      script.src = baseUrl + sep + "action=list&limit=" + MAX_DISPLAY_WISHES + "&callback=" + cbName + "&t=" + Date.now();
-      document.body.appendChild(script);
+      return new Promise(function (resolve) {
+        var cbName = "khitanJsonpCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        var script = document.createElement("script");
+        var done = false;
+        var cleanup = function (data) {
+          if (done) return;
+          done = true;
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve(data || null);
+        };
+        window[cbName] = function (data) { cleanup(data); };
+        script.onerror = function () { cleanup(null); };
+        setTimeout(function () { cleanup(null); }, 10000);
+        var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+        script.src = baseUrl + sep + "action=list&limit=" + MAX_DISPLAY_WISHES + "&callback=" + cbName + "&t=" + Date.now();
+        document.body.appendChild(script);
+      });
+    }
+
+    /* Mengambil data dari Google Sheets. Hasil: objek respons, atau null jika gagal. */
+    function fetchSheetData() {
+      if (!EVENT_CONFIG.rsvpWebhookUrl) return Promise.resolve(null);
+      var sep = EVENT_CONFIG.rsvpWebhookUrl.indexOf("?") === -1 ? "?" : "&";
+      var url = EVENT_CONFIG.rsvpWebhookUrl + sep + "action=list&limit=" + MAX_DISPLAY_WISHES + "&t=" + Date.now();
+      return fetch(url, { method: "GET", redirect: "follow" })
+        .then(function (r) { return r.json(); })
+        .catch(function () {
+          return loadWishesViaJSONP(EVENT_CONFIG.rsvpWebhookUrl);
+        });
     }
 
     function fetchLiveWishesFromSheet() {
       var syncLabel = document.getElementById("sync-status-label");
       if (!EVENT_CONFIG.rsvpWebhookUrl) {
         if (syncLabel) syncLabel.textContent = "Doa & Ucapan Terbaru";
-        return;
+        return Promise.resolve(null);
       }
 
       if (syncLabel) syncLabel.textContent = "Menyinkronkan doa & ucapan...";
-      var sep = EVENT_CONFIG.rsvpWebhookUrl.indexOf("?") === -1 ? "?" : "&";
-      var url = EVENT_CONFIG.rsvpWebhookUrl + sep + "action=list&limit=" + MAX_DISPLAY_WISHES + "&t=" + Date.now();
-
-      fetch(url, { method: "GET", redirect: "follow" })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
+      return fetchSheetData().then(function (res) {
+        if (res) {
           applySheetResponse(res);
-        })
-        .catch(function () {
-          loadWishesViaJSONP(EVENT_CONFIG.rsvpWebhookUrl);
-        });
+        } else if (syncLabel) {
+          syncLabel.textContent = "Gagal memuat — ketuk Segarkan";
+        }
+        return res;
+      });
+    }
+
+    function responseContainsWish(res, payload) {
+      if (!res || !Array.isArray(res.wishes)) return false;
+      var key = (payload.name + "|" + payload.message).toLowerCase().trim();
+      return res.wishes.some(function (w) {
+        return w && ((String(w.name) + "|" + String(w.message)).toLowerCase().trim() === key);
+      });
+    }
+
+    /* Mengecek ulang beberapa kali apakah ucapan benar-benar sudah masuk ke Sheets */
+    function verifyWishSaved(payload, attemptsLeft) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          fetchSheetData().then(function (res) {
+            if (responseContainsWish(res, payload)) {
+              resolve({ ok: true, res: res });
+            } else if (attemptsLeft > 1) {
+              verifyWishSaved(payload, attemptsLeft - 1).then(resolve);
+            } else {
+              resolve({ ok: false, res: res });
+            }
+          });
+        }, 1800);
+      });
+    }
+
+    function getRsvpSentRecord() {
+      try {
+        return JSON.parse(localStorage.getItem(RSVP_SENT_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showRsvpSentState(record) {
+      var box = document.getElementById("rsvp-sent-box");
+      var form = document.getElementById("rsvp-form");
+      var txt = document.getElementById("rsvp-sent-text");
+      if (!box || !form) return;
+      if (record && record.name) {
+        if (txt) txt.textContent = "Hatur nuhun, " + record.name + ". Ucapan dan konfirmasi Anda sudah kami terima.";
+        box.classList.add("show");
+        form.style.display = "none";
+      } else {
+        box.classList.remove("show");
+        form.style.display = "";
+      }
     }
 
     function loadSavedWishes() {
@@ -2538,6 +2993,7 @@
       if (!name || !message) return;
       btn.disabled = true;
       btn.textContent = "Mengirim...";
+      statusEl.classList.remove("show", "error");
 
       var payload = {
         name: name,
@@ -2547,39 +3003,65 @@
         timestamp: new Date().toISOString()
       };
 
-      wishesState.unshift(payload);
-      sheetStats.total = Math.max(sheetStats.total + 1, wishesState.length);
-      if (attendance === "Hadir") {
-        sheetStats.hadir = Math.max(sheetStats.hadir + 1, 1);
-        sheetStats.pax = (sheetStats.pax || 0) + (parseInt(guests, 10) || 1);
-      }
-      renderTop10Wishes(wishesState);
-
-      try {
-        localStorage.setItem("khitan_wishes_v3", JSON.stringify(wishesState.slice(0, MAX_DISPLAY_WISHES)));
-      } catch (err) {}
-
-      if (EVENT_CONFIG.rsvpWebhookUrl) {
-        fetch(EVENT_CONFIG.rsvpWebhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        }).finally(function () {
-          btn.disabled = false;
-          btn.textContent = "Kirim Konfirmasi & Ucapan";
-          document.getElementById("rsvp-message").value = "";
-          statusEl.textContent = "Terima kasih, konfirmasi dan doa Anda telah tersimpan.";
-          statusEl.classList.add("show");
-          setTimeout(fetchLiveWishesFromSheet, 1800);
-        });
-      } else {
+      var resetBtn = function () {
         btn.disabled = false;
         btn.textContent = "Kirim Konfirmasi & Ucapan";
-        document.getElementById("rsvp-message").value = "";
-        statusEl.textContent = "Terima kasih, ucapan Anda telah ditampilkan.";
+      };
+
+      var showStatus = function (text, isError) {
+        statusEl.textContent = text;
+        statusEl.classList.toggle("error", !!isError);
         statusEl.classList.add("show");
+      };
+
+      var markSent = function () {
+        var record = { name: name, time: payload.timestamp };
+        try { localStorage.setItem(RSVP_SENT_KEY, JSON.stringify(record)); } catch (err) {}
+        document.getElementById("rsvp-message").value = "";
+        showRsvpSentState(record);
+      };
+
+      /* Ucapan ditampilkan lebih dulu agar terasa cepat */
+      wishesState.unshift(payload);
+      renderTop10Wishes(wishesState);
+
+      if (!EVENT_CONFIG.rsvpWebhookUrl) {
+        resetBtn();
+        markSent();
+        showStatus("Terima kasih, ucapan Anda telah ditampilkan.");
+        return;
       }
+
+      fetch(EVENT_CONFIG.rsvpWebhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function () {
+        btn.textContent = "Memastikan tersimpan...";
+        return verifyWishSaved(payload, 3).then(function (result) {
+          resetBtn();
+          if (result.ok) {
+            applySheetResponse(result.res);
+            markSent();
+            showStatus("Hatur nuhun, konfirmasi dan doa Anda telah tersimpan.");
+          } else {
+            /* Terkirim tetapi belum muncul di Sheets: jangan klaim sukses */
+            if (result.res) applySheetResponse(result.res);
+            wishesState = wishesState.filter(function (w) { return w !== payload; });
+            wishesState.unshift(payload);
+            renderTop10Wishes(wishesState);
+            markSent();
+            showStatus("Ucapan sudah terkirim, tetapi belum terkonfirmasi tersimpan. Ketuk ↻ Segarkan beberapa saat lagi; jika belum muncul, silakan kirim ulang.", true);
+          }
+        });
+      }).catch(function () {
+        /* Gagal terkirim (misal tidak ada internet): batalkan tampilan sementara */
+        wishesState = wishesState.filter(function (w) { return w !== payload; });
+        renderTop10Wishes(wishesState);
+        resetBtn();
+        showStatus("Maaf, ucapan gagal terkirim. Periksa koneksi internet lalu coba lagi.", true);
+      });
     }
 
     function triggerScrollReveal() {
@@ -2656,7 +3138,7 @@
         "Sampurasun 🙏✨" + NL +
         "Assalamu’alaikum Warahmatullahi Wabarakatuh" + NL + NL +
         "Kepada Yth. *" + guestName + "*" + NL + NL +
-        "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara *Walimatul Khitan* putra-putra kami:" + NL +
+        "Dengan memohon rahmat dan ridho Allah Subhanahu wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara *Walimatul Khitan* putra-putra kami:" + NL +
         "👦 *" + EVENT_CONFIG.child1 + "*" + NL +
         "👦 *" + EVENT_CONFIG.child2 + "*" + NL + NL +
         "📅 " + EVENT_CONFIG.eventDateDisplay + NL +
@@ -2670,13 +3152,22 @@
       return "https://wa.me/?text=" + encodeURIComponent(msg);
     }
 
+    /* Rapikan URL dasar: buang "index.html", query/hash, dan garis miring di akhir,
+       supaya link tamu tidak menjadi ".../index.html/?to=..." */
+    function normalizeBaseUrl(raw) {
+      var s = String(raw || "").trim();
+      s = s.split("#")[0].split("?")[0];
+      s = s.replace(/\/index\.html?$/i, "");
+      return s.replace(/\/+$/, "");
+    }
+
     function renderBulkGuestList() {
       var textarea = document.getElementById("bulk-guests-input");
       var container = document.getElementById("bulk-list-container");
       var counterEl = document.getElementById("bulk-sent-counter");
       if (!textarea || !container) return;
 
-      var base = document.getElementById("base-url-input").value.trim().replace(/\/+$/, "");
+      var base = normalizeBaseUrl(document.getElementById("base-url-input").value);
       var lines = textarea.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
       var sentMap = getSentGuestsMap();
 
@@ -2741,11 +3232,9 @@
     function initAdminPanel() {
       if (!isAdminMode) return;
 
-      var cleanBase = window.location.origin + window.location.pathname;
-      if (cleanBase.indexOf("file://") === 0) {
-        cleanBase = "https://wanara.vercel.app";
-      }
-      cleanBase = cleanBase.replace(/\/+$/, "");
+      var cleanBase = window.location.protocol === "file:"
+        ? "https://wanara.vercel.app"
+        : normalizeBaseUrl(window.location.origin + window.location.pathname);
       document.getElementById("base-url-input").value = cleanBase;
       updateGeneratedGuestLink();
       updateAdminRecapUI();
@@ -2771,12 +3260,12 @@
     }
 
     function updateGeneratedGuestLink() {
-      var base = document.getElementById("base-url-input").value.trim().replace(/\/+$/, "");
+      var base = normalizeBaseUrl(document.getElementById("base-url-input").value);
       var guest = document.getElementById("guest-input").value.trim();
       var link = guest ? base + "/?to=" + encodeURIComponent(guest) : base + "/";
       document.getElementById("generated-link").value = link;
       var adminSecretEl = document.getElementById("admin-secret-link");
-      if (adminSecretEl) adminSecretEl.value = base + "/?admin=" + ADMIN_SECRET_KEY;
+      if (adminSecretEl) adminSecretEl.value = base + "/?admin=" + encodeURIComponent(adminKeyInput);
     }
 
     function sendGuestWhatsApp() {
@@ -2860,22 +3349,34 @@
     document.addEventListener("DOMContentLoaded", function () {
       cleanHtmlSnapshot = "<!DOCTYPE html>" + String.fromCharCode(10) + document.documentElement.outerHTML;
 
-      initAdminSeparation();
       initGuestName();
       applyEventConfigToDOM();
       applyDriveImages();
       startCountdown();
       loadSavedWishes();
-      initAdminPanel();
+      showRsvpSentState(getRsvpSentRecord());
 
-      var bgAudio = document.getElementById("bg-audio");
-      if (bgAudio) {
-        bgAudio.addEventListener("error", function () {
-          if (activeAudioMode !== "drive-dock") {
-            tryNextAudioEndpoint();
-          }
-        });
-      }
+      /* Mode admin dicek secara async (hash SHA-256) */
+      initAdminSeparation().then(function () {
+        renderGiftAccess();
+        if (isAdminMode) {
+          initAdminPanel();
+          bindAdminEvents();
+        }
+      });
+
+      document.getElementById("btn-rsvp-again").addEventListener("click", function () {
+        try { localStorage.removeItem(RSVP_SENT_KEY); } catch (e) {}
+        showRsvpSentState(null);
+        document.getElementById("rsvp-status").classList.remove("show");
+        document.getElementById("rsvp-message").focus();
+      });
+
+      document.getElementById("btn-calendar-toggle").addEventListener("click", function () {
+        var opts = document.getElementById("calendar-options");
+        var isOpen = opts.classList.toggle("open");
+        this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
 
       document.getElementById("btn-open-invitation").addEventListener("click", openInvitation);
       document.getElementById("btn-toggle-gift").addEventListener("click", toggleGiftAccordion);
@@ -2954,7 +3455,18 @@
         }
       });
 
-      if (isAdminMode) {
+      document.addEventListener("visibilitychange", function () {
+        var audio = document.getElementById("bg-audio");
+        if (document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
+          audio.pause();
+        } else if (!document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
+          audio.play().catch(function () {});
+        }
+      });
+    });
+
+    /* Dipanggil setelah kode admin terverifikasi */
+    function bindAdminEvents() {
         var adminModalEl = document.getElementById("admin-modal");
         document.getElementById("btn-open-admin").addEventListener("click", function () {
           updateAdminRecapUI();
@@ -3004,17 +3516,7 @@
 
         document.getElementById("btn-save-config").addEventListener("click", saveAdminConfig);
         document.getElementById("btn-download-html").addEventListener("click", downloadUpdatedHTML);
-      }
-
-      document.addEventListener("visibilitychange", function () {
-        var audio = document.getElementById("bg-audio");
-        if (document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
-          audio.pause();
-        } else if (!document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
-          audio.play().catch(function () {});
-        }
-      });
-    });
+    }
   </script>
 </body>
 </html>
