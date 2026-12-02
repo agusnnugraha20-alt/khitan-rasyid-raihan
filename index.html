@@ -1028,113 +1028,92 @@
       color: #f4d67c;
     }
 
-    /* AUDIO FAB + MINI EQUALIZER */
-    .audio-fab {
-      display: none;
+    /* TOMBOL MUSIK: PIRINGAN HITAM BERPUTAR */
+    .audio-disc {
       position: fixed;
-      right: 16px;
-      bottom: 66px;
+      /* Menempel di sisi kanan kolom undangan, juga di layar lebar */
+      right: max(16px, calc(50% - 230px + 16px));
+      bottom: 18px;
       z-index: 45;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: none;
       border-radius: 50%;
-      border: 1.5px solid var(--accent);
-      background: var(--primary);
-      color: #f4d67c;
-      font-size: 17px;
+      background: transparent;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: bottom 0.35s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .audio-disc.raised {
+      bottom: 70px;
+    }
+
+    .audio-disc:active {
+      transform: scale(0.94);
+    }
+
+    .audio-disc:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 3px;
+    }
+
+    .disc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22) 0%, transparent 34%),
+        repeating-radial-gradient(circle, #151515 0 1.5px, #262626 1.5px 3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease;
+      animation: discSpin 3.6s linear infinite;
+      animation-play-state: paused;
     }
 
-    .audio-fab.active {
-      display: flex;
+    .audio-disc.playing .disc {
+      animation-play-state: running;
     }
 
-    .audio-fab.playing {
-      animation: pulseGold 2.2s infinite;
-    }
-
-    .eq-bars {
-      display: none;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 15px;
-    }
-
-    .audio-fab.playing .eq-bars {
-      display: inline-flex;
-    }
-
-    .audio-fab.playing .note-icon {
-      display: none;
-    }
-
-    .eq-bar {
-      width: 3px;
-      background: #f4d67c;
-      border-radius: 2px;
-      animation: eqDance 0.85s ease-in-out infinite;
-    }
-
-    .eq-bar:nth-child(1) { height: 7px; animation-delay: 0s; }
-    .eq-bar:nth-child(2) { height: 14px; animation-delay: 0.2s; }
-    .eq-bar:nth-child(3) { height: 9px; animation-delay: 0.4s; }
-
-    @keyframes eqDance {
-      0%, 100% { height: 5px; }
-      50% { height: 15px; }
-    }
-
-    /* GOOGLE DRIVE AUDIO DOCK */
-    .drive-audio-dock {
-      display: none;
-      position: fixed;
-      left: 50%;
-      bottom: 62px;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 420px;
-      z-index: 46;
-      background: var(--primary-dark);
-      border: 1.5px solid var(--accent);
-      border-radius: 16px;
-      padding: 6px 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      align-items: center;
-      gap: 8px;
-    }
-
-    .drive-audio-dock.open {
-      display: flex;
-    }
-
-    .drive-audio-dock iframe {
-      flex: 1;
-      height: 54px;
-      border: none;
-      border-radius: 10px;
-      background: #162e23;
-    }
-
-    .dock-close-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f4d67c;
-      border: 1px solid rgba(231, 194, 88, 0.4);
+    .disc-label {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      font-size: 12px;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: radial-gradient(circle, var(--bg-outer) 0 2px, var(--accent-light) 2.5px 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    @keyframes pulseGold {
-      0% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.55); }
-      70% { box-shadow: 0 0 0 10px rgba(197, 155, 39, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0); }
+    .disc-badge {
+      position: absolute;
+      right: -3px;
+      bottom: -3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--primary-dark);
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .disc-badge svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .disc-badge .icon-pause { display: none; }
+    .audio-disc.playing .disc-badge .icon-pause { display: block; }
+    .audio-disc.playing .disc-badge .icon-play { display: none; }
+
+    @keyframes discSpin {
+      to { transform: rotate(360deg); }
     }
 
     /* MODAL */
@@ -1884,18 +1863,16 @@
     </nav>
 
     <!-- MINI PLAYER GOOGLE DRIVE (CADANGAN OTOMATIS JIKA STREAM LANGSUNG DIBLOKIR BROWSER) -->
-    <div class="drive-audio-dock" id="drive-audio-dock">
-      <iframe id="drive-audio-iframe" allow="autoplay" title="Pemutar Sholawat"></iframe>
-      <button type="button" class="dock-close-btn" id="btn-close-dock" title="Sembunyikan Pemutar">✕</button>
-    </div>
 
     <!-- AUDIO BUTTON DENGAN EQUALIZER MINI -->
-    <button type="button" class="audio-fab" id="audio-btn" title="Musik Sholawat" aria-label="Putar Musik Sholawat" aria-pressed="false">
-      <span class="note-icon">♪</span>
-      <span class="eq-bars" aria-hidden="true">
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
+    <!-- TOMBOL MUSIK: PIRINGAN HITAM BERPUTAR SAAT MUSIK BERBUNYI -->
+    <button type="button" class="audio-disc" id="audio-btn" title="Putar musik" aria-label="Putar Musik Sholawat" aria-pressed="false">
+      <span class="disc" aria-hidden="true">
+        <span class="disc-label"></span>
+      </span>
+      <span class="disc-badge" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 10 10"><path d="M3 2L8 5L3 8Z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 10 10"><rect x="2.5" y="2" width="1.8" height="6" rx="0.5" fill="currentColor"/><rect x="5.7" y="2" width="1.8" height="6" rx="0.5" fill="currentColor"/></svg>
       </span>
     </button>
   </div>
@@ -2142,6 +2119,7 @@
     var audioSourceIndex = 0;
     var audioSourcesList = [];
     var audioAttemptId = 0;
+    var invitationOpened = false;
     var currentDriveAudioId = "";
     var currentLightboxIndex = 0;
     var wishesState = [];
@@ -2526,8 +2504,9 @@
       var driveId = extractDriveId(s);
       if (driveId) {
         currentDriveAudioId = driveId;
-        /* Jika ingin pakai file lokal, isi audioSource dengan "./sholawat.mp3"
-           dan upload file tersebut bersama index.html. */
+        /* sholawat.mp3 yang di-upload bersama index.html diputar lebih dulu;
+           link Google Drive di bawahnya hanya cadangan. */
+        candidates.push("./sholawat.mp3");
         candidates.push("https://docs.google.com/uc?export=download&id=" + driveId);
         candidates.push("https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t");
         candidates.push("https://drive.google.com/uc?export=open&id=" + driveId);
@@ -2543,124 +2522,128 @@
     function updateAudioButtonUI(playing) {
       var btn = document.getElementById("audio-btn");
       if (!btn) return;
-      if (playing) {
-        btn.classList.add("playing");
-        btn.setAttribute("aria-label", "Jeda Musik Sholawat");
-        btn.setAttribute("aria-pressed", "true");
-      } else {
-        btn.classList.remove("playing");
-        btn.setAttribute("aria-label", "Putar Musik Sholawat");
-        btn.setAttribute("aria-pressed", "false");
-      }
+      btn.classList.toggle("playing", !!playing);
+      btn.setAttribute("aria-label", playing ? "Jeda Musik Sholawat" : "Putar Musik Sholawat");
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.title = playing ? "Jeda musik" : "Putar musik";
     }
 
-    function openDriveAudioDock(driveId) {
-      var dock = document.getElementById("drive-audio-dock");
-      var iframe = document.getElementById("drive-audio-iframe");
-      if (!dock || !iframe || !driveId) return;
-      iframe.src = "https://drive.google.com/file/d/" + driveId + "/preview?autoplay=1";
-      dock.classList.add("open");
-      activeAudioMode = "drive-dock";
-      isAudioPlaying = true;
-      updateAudioButtonUI(true);
+    /* ---------------------------------------------------------------------
+       AUTOPLAY
+       1. Sumber audio dipasang SEKALI saat halaman dimuat (sholawat.mp3 dulu).
+       2. Musik langsung dicoba diputar. Jika browser memblokir (umum di HP),
+          musik otomatis mulai pada sentuhan/ketukan/tombol PERTAMA tamu di
+          mana pun pada halaman — termasuk "Buka Undangan".
+       3. play() selalu dipanggil langsung di dalam sentuhan tamu (tanpa
+          menunggu proses lain), karena iPhone/Safari mensyaratkan itu.
+       4. Pindah ke sumber cadangan HANYA jika file gagal dimuat.
+       --------------------------------------------------------------------- */
+    var userPausedAudio = false;
+    var audioSourceFailed = false;
+    var resumeAfterHidden = false;
+    var UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+
+    function getBgAudio() {
+      return document.getElementById("bg-audio");
     }
 
-    function closeDriveAudioDock() {
-      var dock = document.getElementById("drive-audio-dock");
-      var iframe = document.getElementById("drive-audio-iframe");
-      if (iframe) iframe.src = "about:blank";
-      if (dock) dock.classList.remove("open");
-      activeAudioMode = "none";
-      isAudioPlaying = false;
-      updateAudioButtonUI(false);
-    }
-
-    function tryNextAudioEndpoint() {
-      var audio = document.getElementById("bg-audio");
+    function loadAudioCandidate() {
+      var audio = getBgAudio();
       if (!audio) return;
-
       if (audioSourceIndex >= audioSourcesList.length) {
-        if (currentDriveAudioId) {
-          openDriveAudioDock(currentDriveAudioId);
-        } else {
-          isAudioPlaying = false;
-          updateAudioButtonUI(false);
-          showToast("Ketuk tombol musik untuk memutar sholawat.mp3");
-        }
+        audioSourceFailed = true;
+        isAudioPlaying = false;
+        updateAudioButtonUI(false);
         return;
       }
-
-      var candidateUrl = audioSourcesList[audioSourceIndex];
-      audioSourceIndex++;
-      var attemptId = ++audioAttemptId;
-      audio.src = candidateUrl;
+      audioSourceFailed = false;
+      audio.src = audioSourcesList[audioSourceIndex];
       audio.load();
+      if (!userPausedAudio) playBackgroundAudio();
+    }
 
-      /* Satu-satunya jalur pindah ke sumber berikutnya adalah penolakan play() ini,
-         sehingga tidak ada sumber yang terlewat karena dipicu dua kali. */
-      var playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(function () {
-          if (attemptId !== audioAttemptId) return;
-          activeAudioMode = "native";
-          isAudioPlaying = true;
-          updateAudioButtonUI(true);
-        }).catch(function (err) {
-          if (attemptId !== audioAttemptId) return;
-          if (err && err.name === "NotAllowedError") {
-            /* Diblokir kebijakan autoplay browser, bukan sumber rusak: tunggu ketukan tamu */
-            audioSourceIndex = Math.max(0, audioSourceIndex - 1);
-            isAudioPlaying = false;
-            updateAudioButtonUI(false);
-            showToast("Ketuk tombol ♪ untuk memutar sholawat");
-            return;
-          }
-          tryNextAudioEndpoint();
-        });
-      }
+    function initAudioSource() {
+      audioSourcesList = resolveAudioSources(EVENT_CONFIG.audioSource);
+      audioSourceIndex = 0;
+      loadAudioCandidate();
     }
 
     function playBackgroundAudio() {
-      var audio = document.getElementById("bg-audio");
+      var audio = getBgAudio();
+      if (!audio || audioSourceFailed || !audio.getAttribute("src")) return;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { /* diblokir: tunggu sentuhan tamu */ });
+    }
+
+    function unlockAudioOnGesture(ev) {
+      if (isAudioPlaying || userPausedAudio) return;
+      /* Ketukan pada tombol piringan ditangani oleh toggleAudio sendiri */
+      if (ev && ev.target && ev.target.closest && ev.target.closest("#audio-btn")) return;
+      playBackgroundAudio();
+    }
+
+    function armAutoplayUnlock() {
+      UNLOCK_EVENTS.forEach(function (name) {
+        document.addEventListener(name, unlockAudioOnGesture, true);
+      });
+    }
+
+    function disarmAutoplayUnlock() {
+      UNLOCK_EVENTS.forEach(function (name) {
+        document.removeEventListener(name, unlockAudioOnGesture, true);
+      });
+    }
+
+    function initBackgroundAudio() {
+      var audio = getBgAudio();
       if (!audio) return;
 
-      if (activeAudioMode === "native" && audio.src) {
-        audio.play().then(function () {
-          isAudioPlaying = true;
-          updateAudioButtonUI(true);
-        }).catch(function () {
-          audioSourceIndex = 0;
-          audioSourcesList = resolveAudioSources(EVENT_CONFIG.audioSource);
-          tryNextAudioEndpoint();
-        });
-        return;
-      }
+      audio.addEventListener("playing", function () {
+        isAudioPlaying = true;
+        activeAudioMode = "native";
+        updateAudioButtonUI(true);
+        disarmAutoplayUnlock();
+      });
+      audio.addEventListener("pause", function () {
+        isAudioPlaying = false;
+        updateAudioButtonUI(false);
+      });
+      audio.addEventListener("error", function () {
+        if (!audio.getAttribute("src")) return;
+        audioSourceIndex++;
+        loadAudioCandidate();
+      });
 
-      if (activeAudioMode === "drive-dock" && currentDriveAudioId) {
-        openDriveAudioDock(currentDriveAudioId);
-        return;
-      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (!audio.paused) {
+            resumeAfterHidden = true;
+            audio.pause();
+          }
+        } else if (resumeAfterHidden && !userPausedAudio) {
+          resumeAfterHidden = false;
+          playBackgroundAudio();
+        }
+      });
 
-      audioSourcesList = resolveAudioSources(EVENT_CONFIG.audioSource);
-      audioSourceIndex = 0;
-      if (audioSourcesList.length > 0) {
-        tryNextAudioEndpoint();
-      }
+      armAutoplayUnlock();
+      initAudioSource();
     }
 
     function toggleAudio() {
-      var audio = document.getElementById("bg-audio");
+      var audio = getBgAudio();
+      if (!audio) return;
       if (isAudioPlaying) {
-        if (activeAudioMode === "native" && audio) {
-          audio.pause();
-          isAudioPlaying = false;
-          updateAudioButtonUI(false);
-        } else if (activeAudioMode === "drive-dock") {
-          closeDriveAudioDock();
-        }
-      } else {
-        playBackgroundAudio();
+        userPausedAudio = true;
+        audio.pause();
+        return;
       }
+      userPausedAudio = false;
+      if (audioSourceFailed) {
+        initAudioSource();
+        return;
+      }
+      playBackgroundAudio();
     }
 
     function openInvitation() {
@@ -2669,9 +2652,10 @@
       var nav = document.getElementById("bottom-nav");
       var audioBtn = document.getElementById("audio-btn");
 
+      invitationOpened = true;
       if (main) main.classList.add("active");
       if (nav) nav.classList.add("active");
-      if (audioBtn) audioBtn.classList.add("active");
+      if (audioBtn) audioBtn.classList.add("raised");
 
       if (cover) {
         cover.classList.add("opening");
@@ -2682,7 +2666,8 @@
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
-      playBackgroundAudio();
+      /* Dipanggil langsung di dalam ketukan "Buka Undangan" agar diizinkan browser */
+      if (!userPausedAudio) playBackgroundAudio();
       triggerScrollReveal();
       initScrollSpy();
     }
@@ -3296,15 +3281,10 @@
 
       applyEventConfigToDOM();
 
-      var audio = document.getElementById("bg-audio");
-      if (audio) {
-        audio.pause();
-        audio.removeAttribute("src");
-      }
-      closeDriveAudioDock();
-      activeAudioMode = "none";
-      isAudioPlaying = false;
-      updateAudioButtonUI(false);
+      /* Muat ulang sumber musik sesuai konfigurasi baru */
+      var audio = getBgAudio();
+      if (audio) audio.pause();
+      initAudioSource();
 
       var note = document.getElementById("cfg-note");
       note.textContent = "Perubahan diterapkan! Klik 'Unduh index.html' untuk menyimpan permanen ke file.";
@@ -3356,6 +3336,9 @@
       loadSavedWishes();
       showRsvpSentState(getRsvpSentRecord());
 
+      /* Musik: langsung dicoba diputar begitu link dibuka */
+      initBackgroundAudio();
+
       /* Mode admin dicek secara async (hash SHA-256) */
       initAdminSeparation().then(function () {
         renderGiftAccess();
@@ -3381,7 +3364,6 @@
       document.getElementById("btn-open-invitation").addEventListener("click", openInvitation);
       document.getElementById("btn-toggle-gift").addEventListener("click", toggleGiftAccordion);
       document.getElementById("audio-btn").addEventListener("click", toggleAudio);
-      document.getElementById("btn-close-dock").addEventListener("click", closeDriveAudioDock);
       document.getElementById("btn-download-ics").addEventListener("click", downloadICS);
       document.getElementById("btn-copy-address").addEventListener("click", function () {
         var fullAddr = EVENT_CONFIG.address + (EVENT_CONFIG.addressNote ? " (Patokan: " + EVENT_CONFIG.addressNote + ")" : "");
@@ -3452,15 +3434,6 @@
         if (ev.key === "ArrowRight") {
           currentLightboxIndex = (currentLightboxIndex + 1) % GALLERY_ITEMS.length;
           updateLightboxView();
-        }
-      });
-
-      document.addEventListener("visibilitychange", function () {
-        var audio = document.getElementById("bg-audio");
-        if (document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
-          audio.pause();
-        } else if (!document.hidden && isAudioPlaying && activeAudioMode === "native" && audio) {
-          audio.play().catch(function () {});
         }
       });
     });
